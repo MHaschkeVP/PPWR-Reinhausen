@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPWR EU 2025/40 — Maschinenfabrik Reinhausen GmbH | Stand 30.04.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-teal: #20DAD3;
+  --color-teal-text: #0E7A76;
+  --color-yellow: #FFD700;
+  --color-pink: #FF0099;
+  --color-text: #2D2D2D;
+  --color-bg: #F5F5F5;
+  --color-white: #FFFFFF;
+  --font-main: 'Poppins', system-ui, sans-serif;
+  --risk-low: #2a9d2a;
+  --risk-medium: #e6c800;
+  --risk-medium-high: #e07800;
+  --risk-high: #cc2200;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-bottom: 90px;
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--color-teal-text);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+nav a {
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+nav a:hover { background: rgba(255,255,255,0.1); border-bottom-color: var(--color-yellow); }
+nav .nav-brand {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-yellow);
+  margin-right: auto;
+  padding: 14px 0;
+  border-bottom: 3px solid transparent;
+}
+
+/* Sektionen */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  scroll-margin-top: 60px;
+}
+section + section {
+  border-top: 2px solid rgba(32,218,211,0.18);
+}
+
+/* Überschriften */
+h1, h2, h3 { color: var(--color-teal-text); font-weight: 700; }
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; margin-bottom: 1.2rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+
+/* Hero */
+#hero {
+  background: var(--color-teal-text);
+  color: var(--color-white);
+  max-width: 100%;
+  padding: 2.5rem 2rem 2rem 2rem;
+}
+#hero .hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+#hero h1 { color: var(--color-white); font-size: 1.75rem; }
+#hero .subtitle { color: var(--color-yellow); font-size: 1.1rem; font-weight: 600; margin-top: 0.25rem; }
+#hero .meta { font-size: 0.85rem; color: rgba(255,255,255,0.75); margin-top: 0.3rem; }
+#hero .rename-note { font-size: 0.78rem; background: rgba(255,255,255,0.12); display: inline-block; padding: 3px 10px; border-radius: 4px; margin-top: 0.4rem; }
+
+/* Countdown */
+.countdown-box {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  margin: 1.5rem 0 1.2rem 0;
+  flex-wrap: wrap;
+}
+.countdown-unit {
+  background: rgba(255,255,255,0.15);
+  border: 2px solid var(--color-yellow);
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  text-align: center;
+  min-width: 80px;
+}
+.countdown-unit .num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--color-yellow);
+  line-height: 1;
+  display: block;
+}
+.countdown-unit .lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.countdown-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  align-self: center;
+  padding-bottom: 0.5rem;
+}
+
+/* Erfolgs-Anker */
+.success-anchor {
+  background: rgba(255,255,255,0.1);
+  border-left: 4px solid var(--color-yellow);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.4rem;
+  margin-top: 1rem;
+}
+.success-anchor h3 { color: var(--color-yellow); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; }
+.success-anchor ul { list-style: none; padding: 0; }
+.success-anchor ul li { font-size: 0.9rem; color: var(--color-white); padding: 0.2rem 0 0.2rem 1.2rem; position: relative; }
+.success-anchor ul li::before { content: '✓'; position: absolute; left: 0; color: var(--color-yellow); font-weight: 700; }
+
+/* Karte / Card */
+.card {
+  background: var(--color-white);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  margin-bottom: 1rem;
+}
+
+/* Phasen-Roadmap */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (max-width: 900px) {
+  .phases-grid { grid-template-columns: 1fr 1fr; }
+}
+.phase-card {
+  background: var(--color-white);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow: hidden;
+  cursor: pointer;
+}
+.phase-header {
+  background: var(--color-teal-text);
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.phase-header.p2 { background: #0a5c58; }
+.phase-header.p3 { background: #2D2D2D; }
+.phase-header.p4 { background: #555; }
+.phase-header h3 { color: var(--color-white); font-size: 0.82rem; margin: 0; }
+.phase-header .deadline { color: var(--color-yellow); font-size: 0.72rem; font-weight: 600; }
+.phase-badge {
+  background: var(--color-yellow);
+  color: var(--color-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.phase-body {
+  padding: 0.8rem 1rem;
+  display: none;
+}
+.phase-body.open { display: block; }
+.phase-body ul { list-style: none; padding: 0; }
+.phase-body ul li {
+  font-size: 0.78rem;
+  color: var(--color-text);
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-bottom: 1px solid var(--color-bg);
+  position: relative;
+}
+.phase-body ul li::before { content: '▸'; position: absolute; left: 0; color: var(--color-teal-text); }
+.phase-toggle { font-size: 0.72rem; color: var(--color-teal-text); text-align: center; padding: 0.4rem; cursor: pointer; font-weight: 600; background: var(--color-bg); }
+
+/* Standort-Tabelle */
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+thead th {
+  background: var(--color-teal-text);
+  color: var(--color-white);
+  font-weight: 600;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-size: 0.78rem;
+}
+tbody tr:nth-child(odd) { background: var(--color-bg); }
+tbody tr:nth-child(even) { background: var(--color-white); }
+tbody td { padding: 0.55rem 0.8rem; vertical-align: middle; }
+/* Volumen-Punkte (qualitativ) */
+.vol-dots { display: flex; gap: 4px; align-items: center; }
+.vol-dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd; }
+.vol-dot.filled { background: var(--color-teal-text); }
+.badge-high { background: #cc2200; color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.badge-medium { background: var(--color-teal-text); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.badge-low { background: #aaa; color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.luecke-row td { background: #fff8e0 !important; color: #8a6000; font-style: italic; font-size: 0.78rem; }
+.luecke-tag { background: var(--color-yellow); color: var(--color-text); font-size: 0.68rem; padding: 1px 6px; border-radius: 3px; font-weight: 700; font-style: normal; }
+
+/* Datenbasis */
+.db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+@media (max-width: 700px) { .db-grid { grid-template-columns: 1fr; } }
+.db-col-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-teal-text); margin-bottom: 0.5rem; border-bottom: 2px solid var(--color-teal); padding-bottom: 0.3rem; }
+.db-col ul { list-style: none; padding: 0; }
+.db-col ul li { font-size: 0.82rem; padding: 0.3rem 0 0.3rem 1.2rem; position: relative; border-bottom: 1px solid var(--color-bg); }
+.db-col.ist ul li::before { content: '✗'; position: absolute; left: 0; color: #cc2200; font-weight: 700; }
+.db-col.soll ul li::before { content: '✓'; position: absolute; left: 0; color: #2a9d2a; font-weight: 700; }
+.empfehlung-box {
+  background: #e6faf9;
+  border: 2px solid var(--color-teal);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1.2rem;
+}
+.empfehlung-box h3 { color: var(--color-teal-text); font-size: 0.88rem; margin-bottom: 0.6rem; }
+.empfehlung-box .empf-row { display: flex; gap: 1rem; margin-bottom: 0.35rem; align-items: baseline; }
+.empfehlung-box .empf-label { background: var(--color-teal-text); color: var(--color-white); font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; white-space: nowrap; }
+.empfehlung-box .empf-text { font-size: 0.82rem; color: var(--color-text); }
+
+/* Pakete / Slider */
+.pakete-section { }
+.paket-card {
+  background: var(--color-white);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+.paket-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  background: var(--color-bg);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  gap: 1rem;
+}
+.paket-header h3 { color: var(--color-teal-text); margin: 0; font-size: 0.92rem; }
+.paket-meta { font-size: 0.72rem; color: #777; margin-top: 0.2rem; }
+.paket-frist { font-size: 0.72rem; font-weight: 600; background: var(--color-teal-text); color: #fff; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.paket-frist.phase2 { background: var(--color-teal-text); }
+.paket-frist.phase3 { background: #2D2D2D; }
+
+.paket-body { padding: 1rem 1.2rem; }
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  flex-wrap: wrap;
+}
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-teal-text);
+  margin-bottom: 0.3rem;
+}
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #2a9d2a, var(--color-yellow), #cc2200);
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-teal-text);
+  border: 3px solid var(--color-white);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover { background: var(--color-teal); }
+input[type=range]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-teal-text); border: 3px solid var(--color-white);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer;
+}
+
+.paket-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .paket-metrics { grid-template-columns: 1fr 1fr; }
+}
+.metric-box {
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  text-align: center;
+}
+.metric-box .metric-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-teal-text);
+  display: block;
+}
+.metric-box .metric-lbl {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Risiko-Ampel */
+.risk-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.lamp-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #ddd;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.lamp-dot.active-low { background: var(--risk-low); box-shadow: 0 0 10px var(--risk-low); }
+.lamp-dot.active-medium { background: var(--risk-medium); box-shadow: 0 0 10px var(--risk-medium); }
+.lamp-dot.active-medium-high { background: var(--risk-medium-high); box-shadow: 0 0 10px var(--risk-medium-high); }
+.lamp-dot.active-high { background: var(--risk-high); box-shadow: 0 0 10px var(--risk-high); }
+.risk-lamp-label { font-size: 0.65rem; font-weight: 600; color: #666; text-transform: uppercase; text-align: center; }
+
+.arbeitsteilung {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+}
+.at-box { background: var(--color-bg); border-radius: 8px; padding: 0.6rem 0.9rem; }
+.at-box .at-label { font-size: 0.68rem; font-weight: 700; color: var(--color-teal-text); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+.at-box .at-text { color: var(--color-text); }
+
+/* Sticky-Bar */
+#sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: var(--color-teal-text);
+  color: var(--color-white);
+  padding: 0.7rem 2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.2);
+  flex-wrap: wrap;
+}
+.sticky-item { text-align: center; }
+.sticky-item .sticky-num { font-size: 1.4rem; font-weight: 800; color: var(--color-yellow); display: block; }
+.sticky-item .sticky-lbl { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.8); }
+.sticky-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.25); }
+.sticky-risk-label { font-size: 0.78rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; }
+
+/* Bündel-Kalkulation */
+.buendel-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+@media (max-width: 650px) {
+  .buendel-grid { grid-template-columns: 1fr; }
+  .buendel-arrow { transform: rotate(90deg); }
+}
+.buendel-box {
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.buendel-box.einzeln {
+  background: #fff0f0;
+  border: 2px solid #cc2200;
+}
+.buendel-box.retainer {
+  background: #e6faf9;
+  border: 2px solid var(--color-teal);
+}
+.buendel-box .bund-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 0.5rem; }
+.buendel-box .bund-price { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.buendel-box.einzeln .bund-price { color: #cc2200; }
+.buendel-box.retainer .bund-price { color: var(--color-teal-text); }
+.buendel-box .bund-sub { font-size: 0.8rem; color: #666; margin-top: 0.4rem; }
+.buendel-arrow {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--color-teal-text);
+  font-weight: 700;
+}
+.ersparnis-box {
+  background: var(--color-yellow);
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  margin-top: 1.2rem;
+}
+.ersparnis-box .ers-num { font-size: 2rem; font-weight: 800; display: block; }
+.ersparnis-box .ers-lbl { font-size: 0.82rem; font-weight: 600; }
+.empfehlung-badge {
+  display: inline-block;
+  background: var(--color-teal-text);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-top: 1rem;
+}
+
+/* Offene Fragen */
+.fragen-list { list-style: none; padding: 0; counter-reset: fragen; }
+.fragen-list li {
+  counter-increment: fragen;
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 0.9rem 3.5rem;
+  margin-bottom: 0.7rem;
+  position: relative;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  font-size: 0.88rem;
+  border-left: 4px solid var(--color-pink);
+}
+.fragen-list li::before {
+  content: counter(fragen);
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-pink);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 24px;
+  text-align: center;
+}
+.bitte-klaeren {
+  background: var(--color-pink);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Print */
+@media print {
+  nav, #sticky-bar { display: none; }
+  body { padding-bottom: 0; font-size: 11pt; }
+  section { padding: 1.2rem 1rem; page-break-inside: avoid; }
+  .phases-grid { grid-template-columns: repeat(4, 1fr); }
+  .phase-body { display: block !important; }
+  input[type=range] { display: none; }
+  .slider-current-display {
+    display: inline-block !important;
+    font-weight: 700;
+    border: 1px solid #ccc;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+  }
+  #sticky-bar { display: flex !important; position: static; margin-top: 1rem; box-shadow: none; }
+  .paket-card { break-inside: avoid; }
+  .buendel-grid { grid-template-columns: 1fr auto 1fr; }
+}
+.slider-current-display { display: none; }
+
+/* Section-titles */
+.section-tag {
+  display: inline-block;
+  background: var(--color-teal-text);
+  color: var(--color-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* Roller Indicator */
+.stufe-indicator {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+.stufe-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--color-teal-text);
+  background: var(--color-bg);
+  transition: background 0.15s;
+}
+.stufe-dot.active { background: var(--color-teal-text); }
+.stufe-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-teal-text);
+  min-width: 50px;
+}
+
+/* Footer */
+footer {
+  background: var(--color-text);
+  color: rgba(255,255,255,0.7);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+footer strong { color: var(--color-white); }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <span class="nav-brand">packend anders!</span>
+  <a href="#hero">Überblick</a>
+  <a href="#roadmap">Phasen</a>
+  <a href="#standorte">Standorte</a>
+  <a href="#datenbasis">Datenbasis</a>
+  <a href="#pakete">Aufgaben&shy;pakete</a>
+  <a href="#buendel">Aufwand</a>
+  <a href="#fragen">Offene Fragen</a>
+</nav>
+
+<!-- SEITE 1: HERO / ÜBERBLICK -->
+<div id="hero">
+  <div class="hero-inner">
+    <h1>PPWR EU&nbsp;2025/40 — Handlungsrahmen für Reinhausen</h1>
+    <div class="subtitle">Geltungsbeginn PPWR EU&nbsp;2025/40</div>
+    <div class="meta">Maschinenfabrik Reinhausen GmbH — Stand 30.04.2026</div>
+    <div class="rename-note">Ab 03.05.2026: Reinhausen GmbH</div>
+
+    <!-- Countdown -->
+    <div class="countdown-box" id="countdown-box">
+      <div class="countdown-unit"><span class="num" id="cd-tage">---</span><span class="lbl">Tage</span></div>
+      <div class="countdown-unit"><span class="num" id="cd-stunden">--</span><span class="lbl">Stunden</span></div>
+      <div class="countdown-unit"><span class="num" id="cd-minuten">--</span><span class="lbl">Minuten</span></div>
+      <div class="countdown-label">bis 12.08.2026 (Geltungsbeginn)</div>
+    </div>
+
+    <!-- Erfolgs-Anker -->
+    <div class="success-anchor">
+      <h3>Status nach erster Vorstellung 02.04. — was sich geändert hat</h3>
+      <ul>
+        <li>Stichtag Kennzeichnungspflicht Art.&nbsp;12 korrigiert: verbindlich erst ab 12.08.2028 (nicht 01.01.2028) — Vorbereitungs-Vorlauf ab Q3&nbsp;2026 bleibt empfohlen</li>
+        <li>Neuer Befund Art.&nbsp;29 Abs.&nbsp;3: werksinterner Standortverkehr ist ab 01.01.2030 von der 100&nbsp;%-Reuse-Quote für B2B-Inland&shy;beförderung betroffen</li>
+        <li>Konkrete Aufgabenpakete liegen vor: 8 Pakete mit Fristen, Aufwandsschätzung und drei Eigenleistungsstufen — heute Entscheidungsgrundlage</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SEITE 2: PHASEN-ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Phase-Roadmap</div>
+  <h2>Vier Phasen — regulatorischer Fahrplan bis 2030+</h2>
+  <p style="font-size:0.85rem;color:#666;margin-bottom:1rem;">Klick auf eine Phase öffnet die Kernpflichten.</p>
+
+  <div class="phases-grid">
+    <!-- Phase 1 -->
+    <div class="phase-card">
+      <div class="phase-header" onclick="togglePhase(1)">
+        <div>
+          <h3>Phase 1</h3>
+          <div class="deadline">bis 12.08.2026</div>
+        </div>
+        <span class="phase-badge" id="badge-p1">9 Pflichten</span>
+      </div>
+      <div class="phase-body" id="phase-body-1">
+        <ul>
+          <li>Konformitätsbewertung Modul A pro Verpackungsfamilie (Art.&nbsp;15 Abs.&nbsp;2 + Anhang VII)</li>
+          <li>EU-Konformitätserklärung DoC nach Anhang VIII in Amtssprache</li>
+          <li>Aufbewahrung techn. Dok. + DoC: 5 Jahre Einweg, 10 Jahre Mehrweg (Art.&nbsp;15 Abs.&nbsp;3)</li>
+          <li>Erzeuger-Identifikation auf Verpackung: Typ-/Chargen-/Seriennr. + Name + Anschrift (Art.&nbsp;15 Abs.&nbsp;5+6)</li>
+          <li>Schwermetallsumme Pb+Cd+Hg+Cr-VI ≤ 100&nbsp;mg/kg (Art.&nbsp;5 Abs.&nbsp;4)</li>
+          <li>PFAS-Verbot Lebensmittelkontakt (Art.&nbsp;5 Abs.&nbsp;5) — Werks-/Kantinen&shy;bereich prüfen</li>
+          <li>Lieferanten-Informationspflicht greift (Art.&nbsp;16 Abs.&nbsp;1)</li>
+          <li>Korrektur&shy;maßnahmen + Behördenmeldung bei Nicht&shy;konformität (Art.&nbsp;15 Abs.&nbsp;8)</li>
+          <li>Identifizierbarkeit Wirtschaftsakteure 5/10 Jahre (Art.&nbsp;22)</li>
+        </ul>
+      </div>
+      <div class="phase-toggle" onclick="togglePhase(1)" id="toggle-1">▾ Details einblenden</div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-header p2" onclick="togglePhase(2)">
+        <div>
+          <h3>Phase 2</h3>
+          <div class="deadline">2027 – 2028</div>
+        </div>
+        <span class="phase-badge" id="badge-p2">6 Pflichten</span>
+      </div>
+      <div class="phase-body" id="phase-body-2">
+        <ul>
+          <li>31.03.2027: Erste EPR-Mengenmeldung 2026 in 22 Materialkategorien (Art.&nbsp;44 + LUCID)</li>
+          <li>12.02.2027: Nationale Sanktionen wirksam (Art.&nbsp;68)</li>
+          <li>12.02.2027: Optional EPR-QR-Symbol (Art.&nbsp;12 Abs.&nbsp;9)</li>
+          <li>12.02.2028: Leerraum-Mindestung Verkaufsverpackungen (Art.&nbsp;24 Abs.&nbsp;4)</li>
+          <li>12.08.2028: Harmonisierte Kennzeichnung Piktogramm (Art.&nbsp;12 Abs.&nbsp;1) — korrigiert von 01.01.2028</li>
+          <li>12.08.2028: Sammelbehälter-Kennzeichnung DE (Art.&nbsp;13)</li>
+        </ul>
+      </div>
+      <div class="phase-toggle" onclick="togglePhase(2)" id="toggle-2">▾ Details einblenden</div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-header p3" onclick="togglePhase(3)">
+        <div>
+          <h3>Phase 3</h3>
+          <div class="deadline">2029 – 2030</div>
+        </div>
+        <span class="phase-badge" id="badge-p3">8 Pflichten</span>
+      </div>
+      <div class="phase-body" id="phase-body-3">
+        <ul>
+          <li>01.01.2029: Berechnungsmethode Rezyklat&shy;anteil verpflichtend (Art.&nbsp;7 Abs.&nbsp;11)</li>
+          <li>01.01.2030: Rezyklatanteile Stufe 1 Kunststoff (35/30/10/30&nbsp;% je Typ)</li>
+          <li>01.01.2030: Recycling&shy;fähigkeit Klasse A/B/C — Mindestklasse C</li>
+          <li>01.01.2030: Leerraum 50&nbsp;% Sekundär/Tertiär/E-Commerce (Art.&nbsp;24 Abs.&nbsp;1)</li>
+          <li>01.01.2030: Reuse-Quote 100&nbsp;% B2B-Inland Beförderung (Art.&nbsp;29 Abs.&nbsp;3) — werksinterner Standort&shy;verkehr betroffen</li>
+          <li>01.01.2030: Reuse-Quote 100&nbsp;% Großgebinde Konzern/Partnerketten</li>
+          <li>01.01.2030: Reuse-Quote 10&nbsp;% Umverpackungen Kistenform (Art.&nbsp;29 Abs.&nbsp;5)</li>
+          <li>01.01.2030: Verbote Anhang V (Art.&nbsp;25) — geringe MR-Relevanz</li>
+        </ul>
+      </div>
+      <div class="phase-toggle" onclick="togglePhase(3)" id="toggle-3">▾ Details einblenden</div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-card">
+      <div class="phase-header p4" onclick="togglePhase(4)">
+        <div>
+          <h3>Phase 4</h3>
+          <div class="deadline">2030+</div>
+        </div>
+        <span class="phase-badge" id="badge-p4">5 Pflichten</span>
+      </div>
+      <div class="phase-body" id="phase-body-4">
+        <ul>
+          <li>31.12.2028: Auslaufen weiterer 94/62/EG-Bestimmungen</li>
+          <li>12.08.2034: Allgemeine PPWR-Evaluierung (Art.&nbsp;69)</li>
+          <li>01.01.2038: Recycling&shy;fähigkeit nur noch Klasse A oder B (C entfällt)</li>
+          <li>01.01.2040: Rezyklatanteile Stufe 2 (PET 50&nbsp;%, sonst. Kunststoffe 65&nbsp;%, Getränke&shy;flaschen 65&nbsp;%)</li>
+          <li>01.01.2040: Reuse-Bemühens&shy;vorgaben 25&nbsp;% Kistenform</li>
+        </ul>
+      </div>
+      <div class="phase-toggle" onclick="togglePhase(4)" id="toggle-4">▾ Details einblenden</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEITE 3: STANDORT-HEATMAP -->
+<section id="standorte">
+  <div class="section-tag">Standorte</div>
+  <h2>Standort-Übersicht — PPWR-Betroffenheit</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Standort</th>
+          <th>Typ</th>
+          <th>Versandvolumen</th>
+          <th>PPWR-Haupt&shy;betroffenheit</th>
+          <th>Anmerkung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Regensburg</strong><br><small style="color:#888;">Falkensteinstraße 8</small></td>
+          <td>Hauptsitz MR + RPC</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot filled"></div><div class="vol-dot filled"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">hoch</span></div></td>
+          <td><span class="badge-high">Hoch</span></td>
+          <td style="font-size:0.75rem;">MR + RPC; ab 03.05.2026 Reinhausen GmbH</td>
+        </tr>
+        <tr>
+          <td><strong>Haslbach</strong></td>
+          <td>Logistik / WSP 2.0</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot filled"></div><div class="vol-dot filled"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">hoch</span></div></td>
+          <td><span class="badge-high">Hoch</span></td>
+          <td style="font-size:0.75rem;">Bündelungsstandort, Volumen in Regensburg-Daten enthalten</td>
+        </tr>
+        <tr>
+          <td><strong>Oberursel</strong></td>
+          <td>Mess-/Regeltechnik</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot filled"></div><div class="vol-dot"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">mittel</span></div></td>
+          <td><span class="badge-medium">Mittel</span></td>
+          <td style="font-size:0.75rem;"></td>
+        </tr>
+        <tr>
+          <td><strong>Trissino</strong><br><small style="color:#888;">Italien</small></td>
+          <td>EU-Versandstandort</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot filled"></div><div class="vol-dot"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">mittel</span></div></td>
+          <td><span class="badge-high">Hoch</span></td>
+          <td style="font-size:0.75rem;">EU-Standort, eigenständiger Hersteller nach PPWR</td>
+        </tr>
+        <tr>
+          <td><strong>Neutraubling</strong></td>
+          <td>RPC-Versand</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot"></div><div class="vol-dot"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">niedrig</span></div></td>
+          <td><span class="badge-medium">Mittel</span></td>
+          <td style="font-size:0.75rem;">RPC eigene jur. Person, eigene DoC-Pflicht</td>
+        </tr>
+        <tr>
+          <td><strong>Jousseau</strong><br><small style="color:#888;">Frankreich</small></td>
+          <td>RPC EU-Versand</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot"></div><div class="vol-dot"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">niedrig</span></div></td>
+          <td><span class="badge-medium">Mittel</span></td>
+          <td style="font-size:0.75rem;">EU-Standort, eigenständige PPWR-Pflicht</td>
+        </tr>
+        <tr>
+          <td><strong>Sangerhausen</strong></td>
+          <td>Versandstandort</td>
+          <td><div class="vol-dots"><div class="vol-dot filled"></div><div class="vol-dot"></div><div class="vol-dot"></div><span style="font-size:0.72rem;color:#555;margin-left:4px;">niedrig</span></div></td>
+          <td><span class="badge-low">Niedrig</span></td>
+          <td style="font-size:0.75rem;"></td>
+        </tr>
+        <!-- Stammdaten-Lücken -->
+        <tr class="luecke-row">
+          <td>Jackson USA</td>
+          <td>Reinhausen Manufacturing</td>
+          <td><span class="luecke-tag">Stammdaten-Lücke</span></td>
+          <td><span class="luecke-tag">?</span></td>
+          <td>Als Empfänger belegt, als Versandstandort nicht belegt</td>
+        </tr>
+        <tr class="luecke-row">
+          <td>Dubai FZE</td>
+          <td>Reinhausen Middle East</td>
+          <td><span class="luecke-tag">Stammdaten-Lücke</span></td>
+          <td><span class="luecke-tag">?</span></td>
+          <td>Als Empfänger belegt, als Versandstandort nicht belegt</td>
+        </tr>
+        <tr class="luecke-row">
+          <td>Indien / China</td>
+          <td>Werk (unbestätigt)</td>
+          <td><span class="luecke-tag">Stammdaten-Lücke</span></td>
+          <td><span class="luecke-tag">?</span></td>
+          <td>Aus 02.04.-Unterlagen erwähnt, in Daten nicht belegt</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.72rem;color:#888;margin-top:0.7rem;">Punkte = qualitatives Versandvolumen (hoch/mittel/niedrig). Gelbe Zeilen = offene Standortfrage 1 für heute.</p>
+  </div>
+</section>
+
+<!-- SEITE 4: DATENBASIS-STATUS -->
+<section id="datenbasis">
+  <div class="section-tag">Datenbasis</div>
+  <h2>Datenbasis-Status — Ist-Stand vs. PPWR-Anforderungen</h2>
+
+  <div class="card">
+    <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem;">
+      <div style="flex:1;min-width:280px;">
+        <div class="db-col-label">Ist-Zustand (Excel 2023)</div>
+        <ul class="db-col ist" style="list-style:none;padding:0;">
+          <li>12.382 Sendungen, 32 Spalten — ohne PPWR-Pflichtfelder</li>
+          <li>Daten&shy;qualitätsproblem: Brutto &lt; Netto in mehreren Zeilen (negative Tara)</li>
+          <li>Kein Materialfeld (Werkstoffe, Verbund&shy;anteil)</li>
+          <li>Kein Rezyklatanteil (Kunststoff&shy;typen fehlen)</li>
+          <li>Keine Recycling&shy;fähigkeits&shy;bewertung</li>
+          <li>Kein Lieferant pro Verpackungs&shy;einheit</li>
+          <li>Kein Stoff&shy;nachweis (Schwermetalle, PFAS)</li>
+          <li>Keine Mandanten&shy;trennung MR / RPC</li>
+        </ul>
+      </div>
+      <div style="flex:1;min-width:280px;">
+        <div class="db-col-label">PPWR-Pflichtfelder (ab 12.08.2026)</div>
+        <ul class="db-col soll" style="list-style:none;padding:0;">
+          <li>Material-Art + Verbundanteil (Anhang VII + Art.&nbsp;6)</li>
+          <li>Rezyklatanteil Kunststoff je Kategorie (Art.&nbsp;7)</li>
+          <li>Recycling&shy;fähigkeits&shy;klasse A/B/C (Art.&nbsp;6 + Anhang II)</li>
+          <li>Lieferant je Verpackungs&shy;einheit (Art.&nbsp;16)</li>
+          <li>Stoff&shy;nachweis Schwermetalle / PFAS (Art.&nbsp;5)</li>
+          <li>Erzeuger-Identifikation pro Verpackung (Art.&nbsp;15 Abs.&nbsp;5+6)</li>
+          <li>Mandantenstruktur für EPR-Meldung (Art.&nbsp;44)</li>
+          <li>DoC-Verknüpfung pro Verpackungs&shy;typ (Art.&nbsp;15 Abs.&nbsp;2)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="empfehlung-box">
+      <h3>Empfehlung: Zentrale Verpackungsdatenbank aufbauen</h3>
+      <div class="empf-row">
+        <span class="empf-label">Kurzfristig</span>
+        <span class="empf-text">Strukturierte Excel-Lösung Q3 2026, Master je Mandant MR/RPC, zentral konsolidiert (→ Paket 1)</span>
+      </div>
+      <div class="empf-row">
+        <span class="empf-label">Mittelfristig</span>
+        <span class="empf-text">PIM-System 2027/2028 mit SAP-Schnittstelle (lesend) — kein SAP-Custom</span>
+      </div>
+      <div class="empf-row">
+        <span class="empf-label">Langfristig</span>
+        <span class="empf-text">Governance-Betrieb: laufende Pflege, jährliche DoC-Aktualisierung, EPR-Mengenmeldung aus DB automatisierbar</span>
+      </div>
+      <ul style="font-size:0.78rem;margin-top:0.7rem;padding-left:1.2rem;color:var(--color-text);">
+        <li>Hersteller- und Distributor-Rolle parallel → EPR-Mengenmeldung in 22 Kategorien je kg ab 31.03.2027 nicht aus Abgangsort ableitbar</li>
+        <li>Mehrere EU-Standorte mit eigener DoC-Pflicht → ohne zentrale Datenbasis kein konsistenter Dokumenten&shy;status</li>
+        <li>Lieferantenkommunikation Art.&nbsp;16 erzeugt strukturierte Rückläufer → Datenbankstruktur muss heute vorentschieden werden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SEITE 5: AUFGABENPAKETE-MATRIX MIT SLIDER -->
+<section id="pakete">
+  <div class="section-tag">Aufgabenpakete</div>
+  <h2>8 Aufgabenpakete — Eigenleistungsskala</h2>
+  <div style="background:#fff8e0;border-left:4px solid var(--color-yellow);border-radius:0 8px 8px 0;padding:0.8rem 1.2rem;margin-bottom:1.2rem;font-size:0.82rem;color:var(--color-text);">
+    <strong>Hinweis zu den Manntagen:</strong> Die angezeigten Werte sind Erfahrungsschätzungen für den Reinhausen-internen Aufwand je nach Eigenleistungsstufe. Der Anteil unsererseits wird im Folgetermin individuell kalkuliert.
+  </div>
+  <p style="font-size:0.85rem;color:#666;margin-bottom:1.2rem;">Schieberegler bewegen: Light (max. Eigenleistung) ↔ Hybrid ↔ Voll (max. Unterstützung). Summen-Leiste am unteren Bildschirmrand aktualisiert sich live.</p>
+
+  <div id="pakete-list"></div>
+</section>
+
+<!-- SEITE 6: AUFWANDSBILD REINHAUSEN-INTERN -->
+<section id="buendel">
+  <div class="section-tag">Aufwandsbild</div>
+  <h2>Aufwandsbild Reinhausen-intern — alle 8 Pakete</h2>
+  <p style="font-size:0.85rem;color:#666;margin-bottom:1.2rem;">Erfahrungsschätzungen aus vergleichbaren PPWR-Projekten. Wie viel Reinhausen intern investieren muss, hängt direkt von der gewählten Eigenleistungsstufe ab.</p>
+
+  <div class="buendel-grid">
+    <div class="buendel-box einzeln">
+      <div class="bund-label">Alle Pakete in Light (max. Eigenleistung)</div>
+      <div class="bund-price" style="color:#cc2200;">ca. 180 Manntage</div>
+      <div class="bund-sub">Reinhausen führt Umsetzung weitgehend selbst durch</div>
+    </div>
+    <div class="buendel-arrow">→</div>
+    <div class="buendel-box retainer">
+      <div class="bund-label">Alle Pakete in Voll (max. Unterstützung)</div>
+      <div class="bund-price" style="color:var(--color-teal-text);">ca. 28 Manntage</div>
+      <div class="bund-sub">Reinhausen steuert Zugang, Freigaben und Entscheidungen bei</div>
+    </div>
+  </div>
+
+  <div class="ersparnis-box">
+    <span class="ers-num">ca. 152 Manntage Entlastung</span>
+    <span class="ers-lbl">Differenz zwischen vollständiger Eigenleistung und vollständiger Auslagerung (Erfahrungsschätzung)</span>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem;">
+    <h3 style="font-size:0.88rem;margin-bottom:0.6rem;">Was bleibt immer bei Reinhausen</h3>
+    <ul style="font-size:0.82rem;padding-left:1.2rem;color:var(--color-text);">
+      <li>Strategische Entscheidungen (Governance-Modell, System&shy;wahl, Lieferantenmandat)</li>
+      <li>Ressourcen&shy;zugang (SAP-Daten, Lieferantenkontakte, Laborproben)</li>
+      <li>Finale Freigaben (Konformitätserklärung, Substitutions&shy;entscheid)</li>
+      <li>Interne Koordination (Einkauf, QM, Logistik, Marketing)</li>
+    </ul>
+    <p style="font-size:0.75rem;color:#888;margin-top:0.8rem;">Individuelle Kalkulation für den konkreten Auftrag folgt im Folgetermin.</p>
+  </div>
+</section>
+
+<!-- SEITE 7: OFFENE FRAGEN -->
+<section id="fragen">
+  <div class="section-tag">Offene Fragen</div>
+  <h2>Offene Fragen — Bitte heute klären</h2>
+  <div class="bitte-klaeren">Heute klären: 30.04.2026</div>
+  <ol class="fragen-list">
+    <li>Standort-Liste vollständig? Welche Reinhausen-Gesellschaften bringen Verpackungen in der EU in Verkehr? (DE: Regensburg, Oberursel, Sangerhausen, Neutraubling — international: Trissino, Jousseau, weitere?)</li>
+    <li>Mengenverfolgung: Welcher SAP-Modul / welches PLM (Teamcenter?) hält heute Verpackungs&shy;bezogene Stammdaten?</li>
+    <li>Verpackungs-Lieferantenliste: Liegt eine konsolidierte Liste vor — getrennt von Produkt-Lieferanten?</li>
+    <li>Handelsware-Anteil: Wie hoch ist der Anteil durchgeschleuster Produkte (z.&nbsp;B. Siemens-Schalter) in den 12.382 Sendungen 2023? Eigene Verpackung oder Original&shy;verpackung des Vorlieferanten?</li>
+    <li>Datenstand: 2024- und 2025-Sendungsdaten als aktualisierte Aus&shy;wertungs&shy;basis verfügbar? 2023 ist veraltet.</li>
+    <li>WSP 2.0-Termin: Wann geht WSP 2.0-Versandbereich in den operativen Betrieb? Mehrweg-Konzept Paket 5 muss zeitlich daran gekoppelt werden.</li>
+  </ol>
+</section>
+
+<!-- Sticky-Summen-Bar -->
+<div id="sticky-bar">
+  <div class="sticky-item">
+    <span class="sticky-num" id="sum-pt">--</span>
+    <span class="sticky-lbl">Manntage Reinhausen intern (Erfahrungsschätzung)</span>
+  </div>
+  <div class="sticky-divider"></div>
+  <div class="sticky-item">
+    <span class="sticky-num" id="sum-stufe">Voll</span>
+    <span class="sticky-lbl">Ø Eigenleistungsstufe</span>
+  </div>
+  <div class="sticky-divider"></div>
+  <div class="sticky-item">
+    <span class="sticky-risk-label" id="sum-risk" style="background:#2a9d2a;color:#fff;">Niedriges Ø-Risiko</span>
+    <span class="sticky-lbl">Risiko-Profil</span>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <strong>Maximilian Haschke — Verpackungsberatung | packend anders!</strong><br>
+  Stand: 30.04.2026 | Termin: Maschinenfabrik Reinhausen GmbH, 30.04.2026, 10:30 Uhr<br>
+  Quellen: lena_stufenplan_R001.md · jonas_aufgabenpakete_R001.md · maren_eigenleistungsskala_R001.md · aron_synthese_R001.md<br>
+  Risiko-Ampel: grün = niedrig · gelb = mittel · orange = mittel-hoch · rot = hoch (Verkehrsampel-Konvention, bewusste Abweichung von Signal-Pink CI-Default)<br>
+  Konsistenz-Korrekturen: Kennzeichnungs-Stichtag 12.08.2028 (nicht 01.01.2028); Paket 6 Art. 15 + Art. 38/39 + Anhang VII/VIII; Phasen nach Lena (nicht Jonas-Stufen). Manntage sind Erfahrungsschätzungen, keine Angebots-Bestandteile.
+</footer>
+
+<script>
+// =====================================================================
+// DATENFUNDAMENT (aus aron_synthese_R001.md, Sektion C)
+// Alle Display-Strings mit echten Umlauten, da JSON-Quelle ASCII war
+// =====================================================================
+const PAKETE = [
+  {
+    id: "p1",
+    titel: "Datenbasis-Aufbau / Zentrale Verpackungsdatenbank",
+    ppwr_bezug: "Art. 5–11 + Anhang II + Art. 44 EPR",
+    frist_label: "lauffähig bis 30.06.2026",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 35, mh: 4500,  risiko: "mittel-hoch",
+                rh_tut: "Datenerfassung, Pflege aller Stammdaten, Systemwahl intern",
+                mh_tut: "Datenbankstruktur-Template, Befüllungsanleitung, 1× Kick-off-Workshop, QA-Endabnahme" },
+      hybrid: { rh_pt: 20, mh: 14000, risiko: "mittel",
+                rh_tut: "Datenerfassung Rohwerte, Kategorisierung intern",
+                mh_tut: "Strukturdesign, Erfassungs-Systematik, 2× Review-Runden, Konsolidierung, Schulung" },
+      voll:   { rh_pt: 5,  mh: 32000, risiko: "niedrig",
+                rh_tut: "Ressourcenzugang Artikellisten + Lieferanteninfos, Freigaben",
+                mh_tut: "Vollständige Strukturierung, Datenbankaufbau, Befüllung, Validierung, Übergabe mit Schulung" }
+    }
+  },
+  {
+    id: "p2",
+    titel: "Material-Audit + Recyclingfähigkeits-Bewertung",
+    ppwr_bezug: "Art. 6 (Recyclingfähigkeit) + Art. 9 (Minimierung) + Anhang II",
+    frist_label: "Bewertung je Verpackungstyp bis 31.07.2026",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 25, mh: 3500,  risiko: "mittel-hoch",
+                rh_tut: "Materialliste aufbereiten, Lieferantendatenblätter, Bewertungsmatrix befüllen",
+                mh_tut: "Bewertungsmatrix + Methodikhandbuch, 1× Schulung, QA-Durchsicht + Freigabeempfehlung" },
+      hybrid: { rh_pt: 12, mh: 9500,  risiko: "mittel",
+                rh_tut: "Materialliste liefern, Vor-Ort-Begleitung",
+                mh_tut: "Audit-Konzept, 2 Tage Materialaudit vor Ort, Bewertung, Ergebnisbericht" },
+      voll:   { rh_pt: 4,  mh: 18000, risiko: "niedrig",
+                rh_tut: "Lieferantenkoordination, Zugang Proben + Datenblätter",
+                mh_tut: "Vollständiger Audit inkl. Beschaffung fehlender Lieferantendaten, komplette Bewertungsdokumentation" }
+    }
+  },
+  {
+    id: "p3",
+    titel: "Kennzeichnung Druckbild Rollout (Art. 12)",
+    ppwr_bezug: "Art. 12 PPWR (harmonisierte Sortier-Symbole)",
+    frist_label: "Pflichtbeginn 12.08.2028 (korrigiert von 01.01.2028); Druckbilder bei Neubestellungen ab Q3 2026 vorbereiten",
+    phase: 2,
+    stufen: {
+      light:  { rh_pt: 20, mh: 2800,  risiko: "mittel-hoch",
+                rh_tut: "Bestandsaufnahme aller Druckbilder, Änderungsaufträge an Lieferanten, Umsetzung überwachen",
+                mh_tut: "Klassifizierungsschema nach Art. 12, Musterlösungen je Verpackungstyp, QA-Abnahme 3 Stichproben" },
+      hybrid: { rh_pt: 10, mh: 7500,  risiko: "mittel",
+                rh_tut: "Bestandsaufnahme, Lieferantenkoordination, Umsetzung",
+                mh_tut: "Ist-Analyse 20 Artikel, Klassifizierung aller Typen, Briefing-Vorlagen, 2× Review" },
+      voll:   { rh_pt: 3,  mh: 14500, risiko: "niedrig",
+                rh_tut: "Produktliste + Zugang Druckdaten, finale Freigaben",
+                mh_tut: "Vollständige Ist-Analyse, Klassifizierung, Briefing-Erstellung, Lieferantenkoordination, Endabnahme" }
+    }
+  },
+  {
+    id: "p4",
+    titel: "Lieferantenabfrage Material- und Rezyklatdaten (Art. 16 + Art. 7)",
+    ppwr_bezug: "Art. 16 (Informationspflicht Lieferkette) + Art. 7 (Rezyklatanteile Kunststoff) + Art. 5 (Stoffbeschränkungen)",
+    frist_label: "Erstanschreiben bis 31.05.2026, Rückläufer bis 30.06.2026",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 15, mh: 2200,  risiko: "mittel-hoch",
+                rh_tut: "Lieferantenkontakte pflegen, Abfrage versenden, Rückmeldungen sammeln und konsolidieren",
+                mh_tut: "Abfrage-Template, Auswertungsschema, Plausibilitätsprüfung der Ergebnisse" },
+      hybrid: { rh_pt: 8,  mh: 6500,  risiko: "mittel",
+                rh_tut: "Lieferantenkontakt und Kommunikation",
+                mh_tut: "Abfrage-Design, Versand-Koordination, Auswertung, Lückendokumentation, Maßnahmenempfehlung" },
+      voll:   { rh_pt: 3,  mh: 11000, risiko: "niedrig",
+                rh_tut: "Lieferantenverzeichnis, Einführungsmail an Lieferanten",
+                mh_tut: "Vollständige Abfrage-Koordination, Auswertung, Plausibilisierung aller Nachweise, Lückenbericht" }
+    }
+  },
+  {
+    id: "p5",
+    titel: "Mehrweg-Konzept Transportverpackung (Art. 29) — WSP 2.0-Andock",
+    ppwr_bezug: "Art. 29 Abs. 2–5 (Reuse-Quoten Großgebinde 100 %, B2B-Inland 100 %, Kistenform 10 %)",
+    frist_label: "Bewertung Phase 1 Sub-Stufe 2; Pilotbetrieb ab 09/2026; Vollausbau 2029",
+    phase: 3,
+    stufen: {
+      light:  { rh_pt: 30, mh: 3200,  risiko: "hoch",
+                rh_tut: "Bedarfsanalyse intern, Logistikparameter liefern, Konzept eigenständig entwickeln",
+                mh_tut: "Methodikrahmen Kreislauf-KPIs + Quoten-Anforderungen, 1× Workshop, QA-Review" },
+      hybrid: { rh_pt: 15, mh: 10500, risiko: "mittel",
+                rh_tut: "Mengen- und Logistikdaten, Umsetzungsentscheidung",
+                mh_tut: "Systemkonzept Behältertypen + Kreislaufmodell + Quoten-Kalkulation, 2× Workshops, Entscheidungsvorlage" },
+      voll:   { rh_pt: 5,  mh: 22000, risiko: "niedrig",
+                rh_tut: "Zugang Logistikdaten + -partner, strategische Freigaben",
+                mh_tut: "Vollständige Konzeptentwicklung inkl. WSP 2.0-Integration, Wirtschaftlichkeitsrechnung, Umsetzungsfahrplan" }
+    }
+  },
+  {
+    id: "p6",
+    titel: "Konformitätserklärung + Technische Dokumentation",
+    ppwr_bezug: "Art. 15 Abs. 2 i.V.m. Art. 38/39 + Anhang VII Modul A + Anhang VIII",
+    frist_label: "bis 12.08.2026 für alle in Verkehr gebrachten Verpackungen verfügbar",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 20, mh: 3000,  risiko: "mittel-hoch",
+                rh_tut: "Daten und Nachweise beschaffen, Erklärungen selbst formulieren, intern rechtlich prüfen",
+                mh_tut: "Vorlagen-Set Konformitätserklärung + Technische Doku, Ausfüllhinweise, QA-Stichprobe 5 Artikel" },
+      hybrid: { rh_pt: 10, mh: 8500,  risiko: "mittel",
+                rh_tut: "Alle Belege und Daten, interne Koordination",
+                mh_tut: "Strukturierung Technische Doku, Erstellung KE-Vorlagen je Verpackungstyp, 2× Review" },
+      voll:   { rh_pt: 3,  mh: 16500, risiko: "niedrig",
+                rh_tut: "Belege + Freigaben, finale Unterschrift",
+                mh_tut: "Vollständige Erstellung aller Konformitätserklärungen und Technischen Dokus für relevante Verpackungstypen" }
+    }
+  },
+  {
+    id: "p7",
+    titel: "Verbund- und Problemmaterialien — Substitutionsplan",
+    ppwr_bezug: "Art. 6 (Recyclingfähigkeit) + Art. 9 (Substances of Concern) + Art. 5 Abs. 4/5 (PFAS, Schwermetalle)",
+    frist_label: "Identifikation bis 30.06.2026, Substitutionsplan bis 31.07.2026",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 20, mh: 2500,  risiko: "hoch",
+                rh_tut: "Problemmaterial-Screening selbst, Substitutionskandidaten identifizieren, Lieferantenabstimmung",
+                mh_tut: "Screening-Checkliste nach Art. 9, Kriterienliste für Substitutionseignung, QA-Bewertung" },
+      hybrid: { rh_pt: 10, mh: 8000,  risiko: "mittel",
+                rh_tut: "Material- und Lieferantendaten, Substitutionsentscheidungen",
+                mh_tut: "Verbund-Analyse, Priorisierungsmatrix, 2–3 Substitutionsoptionen pro Problemmaterial, Entscheidungsvorlage" },
+      voll:   { rh_pt: 3,  mh: 15000, risiko: "niedrig",
+                rh_tut: "Materialzugang, Lieferantenkontakte, finale Materialfreigaben",
+                mh_tut: "Vollständiges Verbund-Screening, Substitutionskonzept mit technischer Bewertung, Lieferantenkoordination, Umsetzungsfahrplan" }
+    }
+  },
+  {
+    id: "p8",
+    titel: "Schulung interner Stakeholder + Governance",
+    ppwr_bezug: "Querschnittsthema (Voraussetzung für operative Umsetzung aller anderen Pakete)",
+    frist_label: "Schulung Phase 1 (vor 12.08.2026), Governance laufend",
+    phase: 1,
+    stufen: {
+      light:  { rh_pt: 15, mh: 2000,  risiko: "mittel-hoch",
+                rh_tut: "Schulungsplan intern, Teilnehmer koordinieren, Inhalte selbst erarbeiten",
+                mh_tut: "Schulungsunterlagen-Gerüst Folien-Templates + Rollenmodell, QA-Review der Inhalte" },
+      hybrid: { rh_pt: 7,  mh: 7000,  risiko: "mittel",
+                rh_tut: "Teilnehmer + Termine, Governance-Struktur intern entscheiden",
+                mh_tut: "Schulungskonzept, Durchführung 2 Workshops Einkauf + Verpackungsentwicklung, Governance-Empfehlung" },
+      voll:   { rh_pt: 2,  mh: 12000, risiko: "niedrig",
+                rh_tut: "Terminkoordination, Entscheidung Governance-Modell",
+                mh_tut: "Maßgeschneidertes Schulungsprogramm, komplette Workshop-Reihe 3–4 Sessions, PPWR-Governance-Handbuch" }
+    }
+  }
+];
+
+// Slider-State: Default = 2 = Voll (Index 0=Light, 1=Hybrid, 2=Voll)
+const state = PAKETE.map(() => 2);
+const STUFEN = ["light", "hybrid", "voll"];
+const STUFEN_LABEL = ["Light", "Hybrid", "Voll"];
+
+// Risiko-Mapping
+const RISIKO_ORDER = ["niedrig", "mittel", "mittel-hoch", "hoch"];
+const RISIKO_COLORS = {
+  "niedrig":     { bg: "#2a9d2a", label: "Niedrig" },
+  "mittel":      { bg: "#e6c800", label: "Mittel" },
+  "mittel-hoch": { bg: "#e07800", label: "Mittel-hoch" },
+  "hoch":        { bg: "#cc2200", label: "Hoch" }
+};
+
+function risikoIndex(r) { return RISIKO_ORDER.indexOf(r); }
+
+// =====================================================================
+// Pakete rendern
+// =====================================================================
+function renderPakete() {
+  const container = document.getElementById("pakete-list");
+  container.innerHTML = "";
+  PAKETE.forEach((paket, idx) => {
+    const card = document.createElement("div");
+    card.className = "paket-card";
+    card.id = "paket-" + paket.id;
+
+    const fristClass = paket.phase === 2 ? "phase2" : paket.phase === 3 ? "phase3" : "";
+    const phaseLabel = paket.phase === 1 ? "Phase 1" : paket.phase === 2 ? "Phase 2" : "Phase 3";
+
+    card.innerHTML = `
+      <div class="paket-header">
+        <div>
+          <h3>P${idx+1} — ${paket.titel}</h3>
+          <div class="paket-meta">${paket.ppwr_bezug}</div>
+          <div class="paket-meta" style="margin-top:0.2rem;">Frist: ${paket.frist_label}</div>
+        </div>
+        <span class="paket-frist ${fristClass}">${phaseLabel}</span>
+      </div>
+      <div class="paket-body">
+        <div class="slider-labels">
+          <span>Light (max. Eigenleistung)</span>
+          <span>Hybrid</span>
+          <span>Voll (max. Unterstützung)</span>
+        </div>
+        <div class="slider-row">
+          <div style="flex:1;">
+            <input type="range" min="0" max="2" step="1" value="${state[idx]}" id="slider-${idx}"
+              oninput="onSlider(${idx}, this.value)">
+          </div>
+          <div class="stufe-indicator">
+            <span class="stufe-dot" id="dot-${idx}-0"></span>
+            <span class="stufe-dot" id="dot-${idx}-1"></span>
+            <span class="stufe-dot" id="dot-${idx}-2"></span>
+            <span class="stufe-name" id="stufe-name-${idx}"></span>
+          </div>
+        </div>
+        <span class="slider-current-display" id="slider-display-${idx}"></span>
+        <div class="paket-metrics" id="metrics-${idx}" style="grid-template-columns: 1fr 1fr auto;">
+          <div class="metric-box">
+            <span class="metric-num" id="m-pt-${idx}">--</span>
+            <span class="metric-lbl">Manntage Reinhausen intern (Schätzung)</span>
+          </div>
+          <div class="metric-box">
+            <span id="m-risk-text-${idx}" class="metric-lbl" style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:0.2rem;"></span>
+            <span class="metric-lbl">Restrisiko bei dieser Stufe</span>
+          </div>
+          <div class="risk-lamp" id="lamp-${idx}">
+            <div class="lamp-dot" id="lamp-h-${idx}"></div>
+            <div class="lamp-dot" id="lamp-mh-${idx}"></div>
+            <div class="lamp-dot" id="lamp-m-${idx}"></div>
+            <div class="lamp-dot" id="lamp-l-${idx}"></div>
+            <span class="risk-lamp-label">Risiko</span>
+          </div>
+        </div>
+        <div class="arbeitsteilung" id="at-${idx}">
+          <div class="at-box">
+            <div class="at-label">Reinhausen tut</div>
+            <div class="at-text" id="at-rh-${idx}"></div>
+          </div>
+          <div class="at-box">
+            <div class="at-label">packend anders! tut</div>
+            <div class="at-text" id="at-mh-${idx}"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+    updatePaket(idx);
+  });
+}
+
+function onSlider(idx, val) {
+  state[idx] = parseInt(val);
+  updatePaket(idx);
+  updateStickyBar();
+}
+
+function updatePaket(idx) {
+  const stufe = STUFEN[state[idx]];
+  const s = PAKETE[idx].stufen[stufe];
+
+  // Manntage (Erfahrungsschätzung)
+  document.getElementById("m-pt-" + idx).textContent = "ca. " + s.rh_pt + " Manntage";
+
+  // Risiko-Text
+  const rColor = RISIKO_COLORS[s.risiko];
+  const rTextEl = document.getElementById("m-risk-text-" + idx);
+  rTextEl.textContent = rColor.label;
+  rTextEl.style.color = rColor.bg;
+  rTextEl.style.fontSize = "0.88rem";
+
+  // Ampel
+  const lamps = ["lamp-l-", "lamp-m-", "lamp-mh-", "lamp-h-"];
+  const riskClasses = ["active-low", "active-medium", "active-medium-high", "active-high"];
+  const activeIdx = risikoIndex(s.risiko);
+  lamps.forEach((prefix, i) => {
+    const el = document.getElementById(prefix + idx);
+    if (!el) return;
+    el.className = "lamp-dot";
+    if (i === activeIdx) el.classList.add(riskClasses[i]);
+  });
+
+  // Stufe-Dots
+  for (let d = 0; d < 3; d++) {
+    const dot = document.getElementById("dot-" + idx + "-" + d);
+    if (dot) dot.className = "stufe-dot" + (d === state[idx] ? " active" : "");
+  }
+  const nameEl = document.getElementById("stufe-name-" + idx);
+  if (nameEl) nameEl.textContent = STUFEN_LABEL[state[idx]];
+
+  // Print-Display
+  const dispEl = document.getElementById("slider-display-" + idx);
+  if (dispEl) dispEl.textContent = STUFEN_LABEL[state[idx]];
+
+  // Arbeitsteilung
+  document.getElementById("at-rh-" + idx).textContent = s.rh_tut;
+  document.getElementById("at-mh-" + idx).textContent = s.mh_tut;
+}
+
+function updateStickyBar() {
+  let sumPT = 0, riskSum = 0;
+  PAKETE.forEach((p, i) => {
+    const stufe = STUFEN[state[i]];
+    const s = p.stufen[stufe];
+    sumPT += s.rh_pt;
+    riskSum += risikoIndex(s.risiko);
+  });
+  const avgRisk = riskSum / PAKETE.length;
+
+  document.getElementById("sum-pt").textContent = "ca. " + sumPT + " Manntage";
+
+  // Ø-Stufe: Median der States
+  const avgState = state.reduce((a, b) => a + b, 0) / state.length;
+  const stufeLabel = avgState < 0.66 ? "Light" : avgState < 1.34 ? "Mix" : avgState < 1.67 ? "Hybrid" : "Voll";
+  document.getElementById("sum-stufe").textContent = stufeLabel;
+
+  // Risiko-Profil
+  const rEl = document.getElementById("sum-risk");
+  if (avgRisk < 0.6) {
+    rEl.style.background = "#2a9d2a"; rEl.textContent = "Niedriges Ø-Risiko";
+  } else if (avgRisk < 1.3) {
+    rEl.style.background = "#e6c800"; rEl.style.color = "#2D2D2D"; rEl.textContent = "Mittleres Ø-Risiko";
+  } else if (avgRisk < 2.0) {
+    rEl.style.background = "#e07800"; rEl.style.color = "#fff"; rEl.textContent = "Erhöhtes Ø-Risiko";
+  } else {
+    rEl.style.background = "#cc2200"; rEl.style.color = "#fff"; rEl.textContent = "Hohes Ø-Risiko";
+  }
+}
+
+// =====================================================================
+// Countdown
+// =====================================================================
+function updateCountdown() {
+  const target = new Date("2026-08-12T00:00:00");
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById("cd-tage").textContent = "0";
+    document.getElementById("cd-stunden").textContent = "00";
+    document.getElementById("cd-minuten").textContent = "00";
+    return;
+  }
+  const tage = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const stunden = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minuten = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  document.getElementById("cd-tage").textContent = tage;
+  document.getElementById("cd-stunden").textContent = String(stunden).padStart(2, "0");
+  document.getElementById("cd-minuten").textContent = String(minuten).padStart(2, "0");
+}
+
+// =====================================================================
+// Phasen toggle
+// =====================================================================
+function togglePhase(n) {
+  const body = document.getElementById("phase-body-" + n);
+  const toggle = document.getElementById("toggle-" + n);
+  if (!body) return;
+  const open = body.classList.toggle("open");
+  toggle.textContent = open ? "▴ Details ausblenden" : "▾ Details einblenden";
+}
+
+// =====================================================================
+// Init
+// =====================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  renderPakete();
+  updateStickyBar();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+});
+</script>
+
+</body>
+</html>
